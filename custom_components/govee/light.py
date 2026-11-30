@@ -172,6 +172,17 @@ class GoveeLightEntity(LightEntity):
                 color_mode.add(ColorMode.ONOFF)
         return color_mode
 
+    @property
+    def color_mode(self) -> ColorMode:
+        """Return the color mode of the light."""
+        if self._device.support_color_tem and self._device.color_temp:
+            return ColorMode.COLOR_TEMP
+        if self._device.support_color:
+            return ColorMode.HS
+        if self._device.support_brightness:
+            return ColorMode.BRIGHTNESS
+        return ColorMode.ONOFF
+
     async def async_turn_on(self, **kwargs):
         """Turn device on."""
         _LOGGER.debug(
